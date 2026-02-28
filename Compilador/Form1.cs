@@ -73,10 +73,48 @@ namespace Compilador
                 }
 
 
-            } catch (Exception ex) {
+            }
+            catch (Exception ex)
+            {
                 MessageBox.Show("Error al guardar el archivo: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
+
+        }
+
+
+
+        private void frmCompilar_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                txtEstatus.AppendText("Analizador léxico iniciado." + Environment.NewLine);
+
+                // TODO: Iniciar análisis léxico y demás pasos de compilación aquí.
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al iniciar compilación: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void txtFuente_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtEstatus_DoubleClick(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtEstatus_TextChanged(object sender, EventArgs e)
+        {
 
         }
     }

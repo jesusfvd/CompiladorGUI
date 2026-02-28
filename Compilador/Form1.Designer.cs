@@ -61,18 +61,21 @@
             panel1.Controls.Add(frmNuevo);
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
+            panel1.Margin = new Padding(3, 2, 3, 2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1419, 85);
+            panel1.Size = new Size(1199, 64);
             panel1.TabIndex = 0;
+            panel1.Paint += panel1_Paint;
             // 
             // frmSalir
             // 
             frmSalir.Font = new Font("Segoe UI", 10F);
             frmSalir.Image = Properties.Resources.exit;
             frmSalir.ImageAlign = ContentAlignment.MiddleLeft;
-            frmSalir.Location = new Point(730, 15);
+            frmSalir.Location = new Point(639, 11);
+            frmSalir.Margin = new Padding(3, 2, 3, 2);
             frmSalir.Name = "frmSalir";
-            frmSalir.Size = new Size(125, 54);
+            frmSalir.Size = new Size(109, 40);
             frmSalir.TabIndex = 4;
             frmSalir.Text = "Salir";
             frmSalir.TextAlign = ContentAlignment.MiddleRight;
@@ -84,22 +87,25 @@
             frmCompilar.Font = new Font("Segoe UI", 10F);
             frmCompilar.Image = Properties.Resources.compilar;
             frmCompilar.ImageAlign = ContentAlignment.MiddleLeft;
-            frmCompilar.Location = new Point(575, 15);
+            frmCompilar.Location = new Point(503, 11);
+            frmCompilar.Margin = new Padding(3, 2, 3, 2);
             frmCompilar.Name = "frmCompilar";
-            frmCompilar.Size = new Size(125, 54);
+            frmCompilar.Size = new Size(109, 40);
             frmCompilar.TabIndex = 3;
             frmCompilar.Text = "Compilar";
             frmCompilar.TextAlign = ContentAlignment.MiddleRight;
             frmCompilar.UseVisualStyleBackColor = true;
+            frmCompilar.Click += frmCompilar_Click;
             // 
             // frmGuardar
             // 
             frmGuardar.Font = new Font("Segoe UI", 10F);
             frmGuardar.Image = Properties.Resources.save;
             frmGuardar.ImageAlign = ContentAlignment.MiddleLeft;
-            frmGuardar.Location = new Point(420, 15);
+            frmGuardar.Location = new Point(368, 11);
+            frmGuardar.Margin = new Padding(3, 2, 3, 2);
             frmGuardar.Name = "frmGuardar";
-            frmGuardar.Size = new Size(125, 54);
+            frmGuardar.Size = new Size(109, 40);
             frmGuardar.TabIndex = 2;
             frmGuardar.Text = "Guardar";
             frmGuardar.TextAlign = ContentAlignment.MiddleRight;
@@ -111,9 +117,10 @@
             frmAbrir.Font = new Font("Segoe UI", 10F);
             frmAbrir.Image = Properties.Resources.open;
             frmAbrir.ImageAlign = ContentAlignment.MiddleLeft;
-            frmAbrir.Location = new Point(265, 15);
+            frmAbrir.Location = new Point(232, 11);
+            frmAbrir.Margin = new Padding(3, 2, 3, 2);
             frmAbrir.Name = "frmAbrir";
-            frmAbrir.Size = new Size(125, 54);
+            frmAbrir.Size = new Size(109, 40);
             frmAbrir.TabIndex = 1;
             frmAbrir.Text = "Abrir";
             frmAbrir.TextAlign = ContentAlignment.MiddleRight;
@@ -125,9 +132,10 @@
             frmNuevo.Font = new Font("Segoe UI", 10F);
             frmNuevo.Image = Properties.Resources._new;
             frmNuevo.ImageAlign = ContentAlignment.MiddleLeft;
-            frmNuevo.Location = new Point(102, 15);
+            frmNuevo.Location = new Point(89, 11);
+            frmNuevo.Margin = new Padding(3, 2, 3, 2);
             frmNuevo.Name = "frmNuevo";
-            frmNuevo.Size = new Size(143, 54);
+            frmNuevo.Size = new Size(125, 40);
             frmNuevo.TabIndex = 0;
             frmNuevo.Text = "Nuevo";
             frmNuevo.TextAlign = ContentAlignment.MiddleRight;
@@ -140,17 +148,20 @@
             panel2.Controls.Add(groupBox2);
             panel2.Controls.Add(groupBox1);
             panel2.Dock = DockStyle.Bottom;
-            panel2.Location = new Point(0, 673);
+            panel2.Location = new Point(0, 430);
+            panel2.Margin = new Padding(3, 2, 3, 2);
             panel2.Name = "panel2";
-            panel2.Size = new Size(1419, 176);
+            panel2.Size = new Size(1199, 132);
             panel2.TabIndex = 1;
             // 
             // groupBox2
             // 
             groupBox2.Dock = DockStyle.Right;
-            groupBox2.Location = new Point(1169, 0);
+            groupBox2.Location = new Point(980, 0);
+            groupBox2.Margin = new Padding(3, 2, 3, 2);
             groupBox2.Name = "groupBox2";
-            groupBox2.Size = new Size(250, 176);
+            groupBox2.Padding = new Padding(3, 2, 3, 2);
+            groupBox2.Size = new Size(219, 132);
             groupBox2.TabIndex = 1;
             groupBox2.TabStop = false;
             groupBox2.Text = "Tabla de símbolos";
@@ -160,34 +171,40 @@
             groupBox1.Controls.Add(txtEstatus);
             groupBox1.Dock = DockStyle.Fill;
             groupBox1.Location = new Point(0, 0);
+            groupBox1.Margin = new Padding(3, 2, 3, 2);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(1419, 176);
+            groupBox1.Padding = new Padding(3, 2, 3, 2);
+            groupBox1.Size = new Size(1199, 132);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Estatus";
             // 
             // txtEstatus
             // 
-            txtEstatus.BackColor = Color.White;
+            txtEstatus.BackColor = Color.DimGray;
             txtEstatus.Dock = DockStyle.Fill;
             txtEstatus.ForeColor = SystemColors.MenuHighlight;
-            txtEstatus.Location = new Point(3, 23);
+            txtEstatus.Location = new Point(3, 18);
+            txtEstatus.Margin = new Padding(3, 2, 3, 2);
             txtEstatus.Multiline = true;
             txtEstatus.Name = "txtEstatus";
             txtEstatus.ReadOnly = true;
             txtEstatus.ScrollBars = ScrollBars.Vertical;
-            txtEstatus.Size = new Size(1413, 150);
+            txtEstatus.Size = new Size(1193, 112);
             txtEstatus.TabIndex = 0;
             txtEstatus.Text = "Lista del Estatus";
+            txtEstatus.TextChanged += txtEstatus_TextChanged;
+            txtEstatus.DoubleClick += txtEstatus_DoubleClick;
             // 
             // panel3
             // 
             panel3.BackColor = Color.White;
             panel3.Controls.Add(txtTokens);
             panel3.Dock = DockStyle.Right;
-            panel3.Location = new Point(1099, 85);
+            panel3.Location = new Point(919, 64);
+            panel3.Margin = new Padding(3, 2, 3, 2);
             panel3.Name = "panel3";
-            panel3.Size = new Size(320, 588);
+            panel3.Size = new Size(280, 366);
             panel3.TabIndex = 2;
             // 
             // txtTokens
@@ -195,11 +212,12 @@
             txtTokens.BackColor = Color.White;
             txtTokens.Dock = DockStyle.Fill;
             txtTokens.Location = new Point(0, 0);
+            txtTokens.Margin = new Padding(3, 2, 3, 2);
             txtTokens.Multiline = true;
             txtTokens.Name = "txtTokens";
             txtTokens.ReadOnly = true;
             txtTokens.ScrollBars = ScrollBars.Vertical;
-            txtTokens.Size = new Size(320, 588);
+            txtTokens.Size = new Size(280, 366);
             txtTokens.TabIndex = 0;
             txtTokens.Text = "Listado de tokens";
             // 
@@ -208,21 +226,24 @@
             panel4.BackColor = Color.White;
             panel4.Controls.Add(txtFuente);
             panel4.Dock = DockStyle.Fill;
-            panel4.Location = new Point(0, 85);
+            panel4.Location = new Point(0, 64);
+            panel4.Margin = new Padding(3, 2, 3, 2);
             panel4.Name = "panel4";
-            panel4.Size = new Size(1099, 588);
+            panel4.Size = new Size(919, 366);
             panel4.TabIndex = 3;
             // 
             // txtFuente
             // 
             txtFuente.Dock = DockStyle.Fill;
             txtFuente.Location = new Point(0, 0);
+            txtFuente.Margin = new Padding(3, 2, 3, 2);
             txtFuente.Multiline = true;
             txtFuente.Name = "txtFuente";
             txtFuente.ScrollBars = ScrollBars.Vertical;
-            txtFuente.Size = new Size(1099, 588);
+            txtFuente.Size = new Size(919, 366);
             txtFuente.TabIndex = 0;
             txtFuente.Text = "Código fuente";
+            txtFuente.TextChanged += txtFuente_TextChanged;
             // 
             // openFileDialog1
             // 
@@ -230,13 +251,14 @@
             // 
             // frmCompilador
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1419, 849);
+            ClientSize = new Size(1199, 562);
             Controls.Add(panel4);
             Controls.Add(panel3);
             Controls.Add(panel2);
             Controls.Add(panel1);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "frmCompilador";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Compilador";
