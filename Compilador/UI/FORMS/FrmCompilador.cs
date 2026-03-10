@@ -144,26 +144,42 @@ namespace Compilador.UI.Forms
 
         private void btnCompilar_Click(object sender, EventArgs e)
         {
-            // 1. Limpiar los campos de salida (Lo pide la práctica)
+            // 1. Limpiar los campos de salida
             txtTokens.Clear();
             txtEstatus.Clear();
 
-            // 2. Validar que el cuadro del centro (txtFuente) no esté vacío
+            // 2. Validar que el cuadro no esté vacío
             if (string.IsNullOrWhiteSpace(txtFuente.Text))
             {
                 MessageBox.Show("El cuadro de texto está vacío. Escribe algo para procesar.", "Aviso");
                 return;
             }
 
-            // 3. MENSAJE OBLIGATORIO: "Ha iniciado el léxico"
+            // 3. Mensaje de arranque
             txtEstatus.AppendText("Ha iniciado el léxico" + Environment.NewLine);
 
             try
             {
-                // 4. Crear la instancia de CodigoFuente usando txtFuente.Text
+                // 4. Tomar el texto
                 var fuente = CodigoFuente.DesdeTexto(txtFuente.Text);
 
-                // 5. Mostrar resultado para la captura de pantalla
+                // 5. Arrancar el analizador
+                AnalizadorLexico lexico = new AnalizadorLexico();
+                ResultadoLexico resultado = lexico.Analizar(fuente);
+
+                // 6. Mostrar los tokens (AQUÍ CORREGIMOS token.Valor por token.Lexema)
+                foreach (var token in resultado.Tokens)
+                {
+                    txtTokens.AppendText($"Token: {token.Tipo} | Lexema: {token.Lexema} | Línea: {token.Linea}" + Environment.NewLine);
+                }
+
+                // 7. Mostrar los avisos
+                foreach (var aviso in resultado.Avisos)
+                {
+                    txtEstatus.AppendText(aviso + Environment.NewLine);
+                }
+
+                // Mensaje final
                 txtEstatus.AppendText($"Se procesaron {fuente.NumeroLineas} líneas correctamente." + Environment.NewLine);
             }
             catch (Exception ex)
