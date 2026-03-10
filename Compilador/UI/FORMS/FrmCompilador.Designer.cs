@@ -31,12 +31,14 @@
             gridSimbolos = new DataGridView();
             openFileDialog1 = new OpenFileDialog();
             saveFileDialog1 = new SaveFileDialog();
+            txtFuente = new TextBox();
             toolStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitMain).BeginInit();
             splitMain.Panel1.SuspendLayout();
             splitMain.Panel2.SuspendLayout();
             splitMain.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitEditor).BeginInit();
+            splitEditor.Panel1.SuspendLayout();
             splitEditor.Panel2.SuspendLayout();
             splitEditor.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)splitBottom).BeginInit();
@@ -53,14 +55,14 @@
             toolStrip1.Items.AddRange(new ToolStripItem[] { btnNuevo, btnAbrir, btnGuardar, btnCompilar, btnTema, btnSalir });
             toolStrip1.Location = new Point(0, 0);
             toolStrip1.Name = "toolStrip1";
-            toolStrip1.Size = new Size(983, 51);
+            toolStrip1.Size = new Size(983, 46);
             toolStrip1.TabIndex = 1;
             // 
             // btnNuevo
             // 
             btnNuevo.Image = Properties.Resources._new;
             btnNuevo.Name = "btnNuevo";
-            btnNuevo.Size = new Size(56, 48);
+            btnNuevo.Size = new Size(46, 43);
             btnNuevo.Text = "Nuevo";
             btnNuevo.TextImageRelation = TextImageRelation.ImageAboveText;
             btnNuevo.Click += btnNuevo_Click;
@@ -69,7 +71,7 @@
             // 
             btnAbrir.Image = Properties.Resources.open;
             btnAbrir.Name = "btnAbrir";
-            btnAbrir.Size = new Size(46, 48);
+            btnAbrir.Size = new Size(37, 43);
             btnAbrir.Text = "Abrir";
             btnAbrir.TextImageRelation = TextImageRelation.ImageAboveText;
             btnAbrir.Click += btnAbrir_Click;
@@ -78,7 +80,7 @@
             // 
             btnGuardar.Image = Properties.Resources.save;
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(66, 48);
+            btnGuardar.Size = new Size(53, 43);
             btnGuardar.Text = "Guardar";
             btnGuardar.TextImageRelation = TextImageRelation.ImageAboveText;
             btnGuardar.Click += btnGuardar_Click;
@@ -87,31 +89,31 @@
             // 
             btnCompilar.Image = Properties.Resources.compilar;
             btnCompilar.Name = "btnCompilar";
-            btnCompilar.Size = new Size(74, 48);
+            btnCompilar.Size = new Size(60, 43);
             btnCompilar.Text = "Compilar";
             btnCompilar.TextImageRelation = TextImageRelation.ImageAboveText;
+            btnCompilar.Click += btnCompilar_Click;
             // 
             // btnTema
             // 
             btnTema.Image = Properties.Resources.icon_nuevo;
             btnTema.Name = "btnTema";
-            btnTema.Size = new Size(49, 48);
+            btnTema.Size = new Size(63, 43);
             btnTema.Text = "Tema";
-            btnTema.TextImageRelation = TextImageRelation.ImageAboveText;
-            //btnTema.Click += BtnTema_Click;
             // 
             // btnSalir
             // 
             btnSalir.Image = Properties.Resources.exit;
             btnSalir.Name = "btnSalir";
-            btnSalir.Size = new Size(42, 48);
+            btnSalir.Size = new Size(33, 43);
             btnSalir.Text = "Salir";
             btnSalir.TextImageRelation = TextImageRelation.ImageAboveText;
+            btnSalir.Click += btnSalir_Click;
             // 
             // splitMain
             // 
             splitMain.Dock = DockStyle.Fill;
-            splitMain.Location = new Point(0, 51);
+            splitMain.Location = new Point(0, 46);
             splitMain.Name = "splitMain";
             splitMain.Orientation = Orientation.Horizontal;
             // 
@@ -122,8 +124,8 @@
             // splitMain.Panel2
             // 
             splitMain.Panel2.Controls.Add(splitBottom);
-            splitMain.Size = new Size(983, 589);
-            splitMain.SplitterDistance = 417;
+            splitMain.Size = new Size(983, 594);
+            splitMain.SplitterDistance = 421;
             splitMain.TabIndex = 0;
             // 
             // splitEditor
@@ -132,10 +134,14 @@
             splitEditor.Location = new Point(0, 0);
             splitEditor.Name = "splitEditor";
             // 
+            // splitEditor.Panel1
+            // 
+            splitEditor.Panel1.Controls.Add(txtFuente);
+            // 
             // splitEditor.Panel2
             // 
             splitEditor.Panel2.Controls.Add(txtTokens);
-            splitEditor.Size = new Size(983, 417);
+            splitEditor.Size = new Size(983, 421);
             splitEditor.SplitterDistance = 792;
             splitEditor.TabIndex = 0;
             // 
@@ -149,7 +155,7 @@
             txtTokens.Name = "txtTokens";
             txtTokens.ReadOnly = true;
             txtTokens.ScrollBars = ScrollBars.Vertical;
-            txtTokens.Size = new Size(187, 417);
+            txtTokens.Size = new Size(187, 421);
             txtTokens.TabIndex = 0;
             txtTokens.Text = "Listado de tokens";
             // 
@@ -166,7 +172,7 @@
             // splitBottom.Panel2
             // 
             splitBottom.Panel2.Controls.Add(gridSimbolos);
-            splitBottom.Size = new Size(983, 168);
+            splitBottom.Size = new Size(983, 169);
             splitBottom.SplitterDistance = 792;
             splitBottom.TabIndex = 0;
             // 
@@ -179,7 +185,7 @@
             txtEstatus.Name = "txtEstatus";
             txtEstatus.ReadOnly = true;
             txtEstatus.ScrollBars = ScrollBars.Vertical;
-            txtEstatus.Size = new Size(792, 168);
+            txtEstatus.Size = new Size(792, 169);
             txtEstatus.TabIndex = 0;
             txtEstatus.Text = "Estatus del compilador";
             // 
@@ -187,19 +193,24 @@
             // 
             gridSimbolos.AllowUserToAddRows = false;
             gridSimbolos.AllowUserToDeleteRows = false;
-            gridSimbolos.ColumnHeadersHeight = 29;
             gridSimbolos.Dock = DockStyle.Fill;
             gridSimbolos.Location = new Point(0, 0);
             gridSimbolos.Name = "gridSimbolos";
             gridSimbolos.ReadOnly = true;
             gridSimbolos.RowHeadersVisible = false;
-            gridSimbolos.RowHeadersWidth = 51;
-            gridSimbolos.Size = new Size(187, 168);
+            gridSimbolos.Size = new Size(187, 169);
             gridSimbolos.TabIndex = 0;
             // 
-            // openFileDialog1
+            // txtFuente
             // 
-            openFileDialog1.FileName = "openFileDialog1";
+            txtFuente.Dock = DockStyle.Fill;
+            txtFuente.Font = new Font("Consolas", 10F);
+            txtFuente.Location = new Point(0, 0);
+            txtFuente.Multiline = true;
+            txtFuente.Name = "txtFuente";
+            txtFuente.ScrollBars = ScrollBars.Vertical;
+            txtFuente.Size = new Size(792, 421);
+            txtFuente.TabIndex = 0;
             // 
             // FrmCompilador
             // 
@@ -216,6 +227,8 @@
             splitMain.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)splitMain).EndInit();
             splitMain.ResumeLayout(false);
+            splitEditor.Panel1.ResumeLayout(false);
+            splitEditor.Panel1.PerformLayout();
             splitEditor.Panel2.ResumeLayout(false);
             splitEditor.Panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)splitEditor).EndInit();
@@ -243,11 +256,12 @@
         private SplitContainer splitMain;
         private SplitContainer splitEditor;
         private SplitContainer splitBottom;
-
         private TextBox txtTokens;
         private TextBox txtEstatus;
         private DataGridView gridSimbolos;
+
         private OpenFileDialog openFileDialog1;
         private SaveFileDialog saveFileDialog1;
+        private TextBox txtFuente;
     }
 }

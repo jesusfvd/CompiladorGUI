@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -8,11 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-
-using System.Windows.Forms;
-using System;
-using System.Drawing;
-using System.Windows.Forms;
+using System.IO;
 
 namespace Compilador.UI.Forms
 {
@@ -30,7 +25,6 @@ namespace Compilador.UI.Forms
 
             btnTema.Click += BtnTema_Click;
         }
-
 
         private void InicializarEditor()
         {
@@ -58,18 +52,11 @@ namespace Compilador.UI.Forms
             splitEditor.Panel1.Controls.Add(pnlLineNumbers);
         }
 
-
         private void PnlLineNumbers_Paint(object sender, PaintEventArgs e)
         {
             e.Graphics.Clear(pnlLineNumbers.BackColor);
-
-            int firstLine = txtEditor.GetLineFromCharIndex(
-                txtEditor.GetCharIndexFromPosition(new Point(0, 0)));
-
-            int lastLine = txtEditor.GetLineFromCharIndex(
-                txtEditor.GetCharIndexFromPosition(
-                    new Point(0, txtEditor.Height)));
-
+            int firstLine = txtEditor.GetLineFromCharIndex(txtEditor.GetCharIndexFromPosition(new Point(0, 0)));
+            int lastLine = txtEditor.GetLineFromCharIndex(txtEditor.GetCharIndexFromPosition(new Point(0, txtEditor.Height)));
             int lineHeight = txtEditor.Font.Height;
             int y = 2;
 
@@ -77,28 +64,16 @@ namespace Compilador.UI.Forms
             {
                 string line = (i + 1).ToString();
                 SizeF size = e.Graphics.MeasureString(line, txtEditor.Font);
-
-                e.Graphics.DrawString(
-                    line,
-                    txtEditor.Font,
-                    Brushes.Gray,
-                    pnlLineNumbers.Width - size.Width - 5,
-                    y
-                );
-
+                e.Graphics.DrawString(line, txtEditor.Font, Brushes.Gray, pnlLineNumbers.Width - size.Width - 5, y);
                 y += lineHeight;
             }
         }
 
-
         private void BtnTema_Click(object sender, EventArgs e)
         {
             isDarkTheme = !isDarkTheme;
-
-            if (isDarkTheme)
-                AplicarTemaOscuro();
-            else
-                AplicarTemaClaro();
+            if (isDarkTheme) AplicarTemaOscuro();
+            else AplicarTemaClaro();
         }
 
         private void AplicarTemaClaro()
@@ -129,22 +104,13 @@ namespace Compilador.UI.Forms
             pnlLineNumbers.BackColor = Color.FromArgb(45, 45, 48);
         }
 
-        private void btnNuevo_Click(object sender, EventArgs e)
-        {
-            limpiar();
-        }
+        private void btnNuevo_Click(object sender, EventArgs e) => limpiar();
+
         private void limpiar()
         {
-            try
-            {
-                txtEditor.Clear();
-                txtTokens.Clear();
-                txtEstatus.Clear();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al limpiar los campos: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            txtEditor.Clear();
+            txtTokens.Clear();
+            txtEstatus.Clear();
         }
 
         private void btnAbrir_Click(object sender, EventArgs e)
@@ -155,21 +121,11 @@ namespace Compilador.UI.Forms
                 if (openFileDialog1.ShowDialog() == DialogResult.OK)
                 {
                     limpiar();
-                    string filePath = openFileDialog1.FileName;
-                    string fileContent = File.ReadAllText(filePath);
-                    txtEditor.Text = fileContent;
-
-                    txtEstatus.AppendText("Archivo abierto: " + filePath + Environment.NewLine);
-                }
-                else
-                {
-                    txtEstatus.AppendText("Operación de apertura cancelada." + Environment.NewLine);
+                    txtEditor.Text = File.ReadAllText(openFileDialog1.FileName);
+                    txtEstatus.AppendText("Archivo abierto." + Environment.NewLine);
                 }
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error al abrir el archivo: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
         private void btnGuardar_Click(object sender, EventArgs e)
@@ -179,23 +135,46 @@ namespace Compilador.UI.Forms
                 saveFileDialog1.Filter = "Archivos de texto (*.txt)|*.txt|Todos los archivos (*.*)|*.*";
                 if (saveFileDialog1.ShowDialog() == DialogResult.OK)
                 {
-                    string filePath = saveFileDialog1.FileName;
-                    File.WriteAllText(filePath, txtEditor.Text);
-                    txtEstatus.AppendText("Archivo guardado: " + filePath + Environment.NewLine);
+                    File.WriteAllText(saveFileDialog1.FileName, txtEditor.Text);
+                    txtEstatus.AppendText("Archivo guardado." + Environment.NewLine);
                 }
-                else
-                {
-                    txtEstatus.AppendText("Operación de guardado cancelada." + Environment.NewLine);
-                }
+            }
+            catch (Exception ex) { MessageBox.Show(ex.Message); }
+        }
 
+        private void btnCompilar_Click(object sender, EventArgs e)
+        {
+            // 1. Limpiar los campos de salida (Lo pide la práctica)
+            txtTokens.Clear();
+            txtEstatus.Clear();
 
+            // 2. Validar que el cuadro del centro (txtFuente) no esté vacío
+            if (string.IsNullOrWhiteSpace(txtFuente.Text))
+            {
+                MessageBox.Show("El cuadro de texto está vacío. Escribe algo para procesar.", "Aviso");
+                return;
+            }
+
+            // 3. MENSAJE OBLIGATORIO: "Ha iniciado el léxico"
+            txtEstatus.AppendText("Ha iniciado el léxico" + Environment.NewLine);
+
+            try
+            {
+                // 4. Crear la instancia de CodigoFuente usando txtFuente.Text
+                var fuente = CodigoFuente.DesdeTexto(txtFuente.Text);
+
+                // 5. Mostrar resultado para la captura de pantalla
+                txtEstatus.AppendText($"Se procesaron {fuente.NumeroLineas} líneas correctamente." + Environment.NewLine);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al guardar el archivo: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtEstatus.AppendText("Error: " + ex.Message + Environment.NewLine);
             }
         }
 
-       
+        private void btnSalir_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
